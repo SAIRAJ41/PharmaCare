@@ -1,4 +1,5 @@
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, Navigate, useNavigate } from 'react-router-dom';
+import { useStore } from '../store/StoreContext';
 import { Logo, Icon } from '../components/Icons';
 
 const NAV = [
@@ -9,6 +10,11 @@ const NAV = [
 ];
 
 export default function AdminLayout() {
+  const nav = useNavigate();
+  const { isAdmin, logout } = useStore();
+  if (!isAdmin) return <Navigate to="/?login=1" replace />; // admin token required -> store login modal
+  const signOut = () => { logout(); nav('/', { replace: true }); };
+
   return (
     <>
       <header className="topbar">
@@ -18,6 +24,7 @@ export default function AdminLayout() {
         <div className="top-actions">
           <span><Icon.user /> Hello, Pharmacist</span>
           <Link to="/"><Icon.store /> Open Store</Link>
+          <button onClick={signOut} title="Log out"><Icon.logout /> Logout</button>
         </div>
       </header>
       <div className="admin">

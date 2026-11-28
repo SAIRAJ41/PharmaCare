@@ -8,19 +8,24 @@ import prescriptions from './routes/prescriptions.js';
 import sales from './routes/sales.js';
 import reports from './routes/reports.js';
 import store from './routes/store.js';
+import auth from './routes/auth.js';
+import { requireAdmin } from './auth.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Admin APIs (one per ERD entity)
-app.use('/api/suppliers', suppliers);
-app.use('/api/medicines', medicines);
-app.use('/api/batches', batches);
-app.use('/api/customers', customers);
-app.use('/api/prescriptions', prescriptions);
-app.use('/api/sales', sales);
-app.use('/api/reports', reports);
+// Admin login (public)
+app.use('/api/auth', auth);
+
+// Admin APIs (one per ERD entity), all require an admin token
+app.use('/api/suppliers', requireAdmin, suppliers);
+app.use('/api/medicines', requireAdmin, medicines);
+app.use('/api/batches', requireAdmin, batches);
+app.use('/api/customers', requireAdmin, customers);
+app.use('/api/prescriptions', requireAdmin, prescriptions);
+app.use('/api/sales', requireAdmin, sales);
+app.use('/api/reports', requireAdmin, reports);
 
 // Customer storefront API
 app.use('/api/store', store);

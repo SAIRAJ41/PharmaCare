@@ -1,27 +1,32 @@
 import { useEffect, useState } from 'react';
 import { api, inr, fmtDate } from '../api';
+import { ErrorAlert } from '../components/ui';
 import { useStore } from './StoreContext';
 
 export default function Orders() {
-  const { user, setAuthOpen } = useStore();
+  const { user, logout, setAuthOpen } = useStore();
   const [orders, setOrders] = useState([]);
   const [rx, setRx] = useState([]);
+  const [err, setErr] = useState(null);
 
   useEffect(() => {
     if (!user) return;
-    api(`/store/customers/${user.customer_id}/orders`).then(setOrders);
-    api(`/store/customers/${user.customer_id}/prescriptions`).then(setRx);
+    // token expired -> log out and ask to log in again
+    const fail = (x) => { if (x.status === 401) { logout(); setAuthOpen(true); } else setErr(x); };
+    api('/store/me/orders').then(setOrders).catch(fail);
+    api('/store/me/prescriptions').then(setRx).catch(fail);
   }, [user]);
 
   if (!user) return (
     <div className="section" style={{ textAlign: 'center', padding: '80px 6%' }}>
       <h2>Log in to see your orders</h2>
-      <button className="btn btn-primary" onClick={() => setAuthOpen(true)}>Log in with phone</button>
+      <button className="btn btn-primary" onClick={() => setAuthOpen(true)}>Log in</button>
     </div>
   );
 
   return (
     <div className="section">
+      <ErrorAlert error={err} />
       <h2>My prescriptions</h2>
       <div className="grid" style={{ marginBottom: 36 }}>
         {rx.map((p) => (

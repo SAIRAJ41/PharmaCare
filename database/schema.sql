@@ -50,11 +50,12 @@ CREATE TABLE stock_batch (
 );
 
 CREATE TABLE customer (
-  customer_id INT AUTO_INCREMENT PRIMARY KEY,
-  name        VARCHAR(100) NOT NULL,
-  phone       VARCHAR(15)  NOT NULL UNIQUE,
-  email       VARCHAR(100),
-  dob         DATE,
+  customer_id   INT AUTO_INCREMENT PRIMARY KEY,
+  name          VARCHAR(100) NOT NULL,
+  phone         VARCHAR(15)  NOT NULL UNIQUE,
+  email         VARCHAR(100) UNIQUE,          -- unique: email is a login identifier
+  dob           DATE,
+  password_hash VARCHAR(255) NULL,            -- "salt:hash" (scrypt); NULL = added at counter, no online account yet
   CONSTRAINT chk_customer_phone CHECK (phone REGEXP '^[0-9]{10}$')
 );
 

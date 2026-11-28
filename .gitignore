@@ -1,3 +1,9 @@
+# PharmaCare: never commit dependencies, builds or secrets
+node_modules/
+client/dist/
+.env
+server/.env
+
 # Logs
 logs
 *.log

@@ -65,10 +65,11 @@ export const customerCfg = {
     { key: 'phone', label: 'Phone' },
     { key: 'email', label: 'Email' },
     { key: 'dob', label: 'Date of birth', render: (r) => fmtDate(r.dob) },
+    { key: 'has_account', label: 'Online account', render: (r) => (r.has_account ? <span className="chip ok">Yes</span> : <span className="chip warn">No</span>) },
     { key: 'visits', label: 'Bills', num: true },
     { key: 'total_spent', label: 'Total spent', num: true, render: (r) => inr(r.total_spent) },
   ],
-  footer: (rows) => <><td colSpan={4}>Total / average per customer</td><td className="num">{rows.reduce((s, r) => s + r.visits, 0)}</td>
+  footer: (rows) => <><td colSpan={5}>Total / average per customer</td><td className="num">{rows.reduce((s, r) => s + r.visits, 0)}</td>
     <td className="num">{inr(rows.reduce((s, r) => s + r.total_spent, 0))} / {inr(rows.reduce((s, r) => s + r.total_spent, 0) / rows.length)}</td><td /></>,
   fields: [
     { key: 'name', label: 'Full name', required: true, max: 100, full: true },

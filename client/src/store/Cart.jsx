@@ -6,7 +6,7 @@ import { ErrorAlert, useToast } from '../components/ui';
 import { useStore } from './StoreContext';
 
 export default function Cart() {
-  const { cart, setCart, setQty, user, setAuthOpen } = useStore();
+  const { cart, setCart, setQty, user, logout, setAuthOpen } = useStore();
   const toast = useToast();
   const nav = useNavigate();
   const [rxList, setRxList] = useState([]);
@@ -16,7 +16,7 @@ export default function Cart() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (user) api(`/store/customers/${user.customer_id}/prescriptions`).then(setRxList);
+    if (user) api('/store/me/prescriptions').then(setRxList).catch(expired);
     else setRxList([]);
   }, [user]);
 
@@ -25,16 +25,19 @@ export default function Cart() {
   const chosen = rxList.find((p) => String(p.prescription_id) === String(rxId));
   const uncovered = rxItems.filter((i) => !chosen?.medicine_ids.includes(i.medicine_id));
 
+  // token expired -> log out and ask to log in again
+  function expired(x) { if (x.status === 401) { logout(); setAuthOpen(true); } setErr(x); }
+
   const place = async () => {
     if (!user) return setAuthOpen(true);
     if (uncovered.length) return setErr({ message: `${uncovered.map((i) => i.name).join(', ')} need a prescription that includes them` });
     setBusy(true); setErr(null);
     try {
       const r = await api('/store/orders', { method: 'POST', body: {
-        customer_id: user.customer_id, prescription_id: rxId || null, payment_mode: pay,
+        prescription_id: rxId || null, payment_mode: pay,
         items: cart.map((i) => ({ medicine_id: i.medicine_id, quantity: i.qty })) } });
       setCart([]); toast(`Order #${r.sale_id} placed: ${inr(r.total_amount)}`); nav('/orders');
-    } catch (x) { setErr(x); } finally { setBusy(false); }
+    } catch (x) { expired(x); } finally { setBusy(false); }
   };
 
   if (!cart.length) return (

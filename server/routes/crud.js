@@ -9,8 +9,9 @@ import { validate } from '../validate.js';
  *          so search + filters can be applied as a WHERE on its output columns.
  * search:  output columns matched by ?q= (LIKE)
  * filters: { queryParam: (value) => [sqlFragment, params[]] }
+ * readCols: columns returned by GET /:id (lets a table hide secret columns)
  */
-export function crudRouter({ table, pk, baseSql, search = [], filters = {}, orderBy }) {
+export function crudRouter({ table, pk, baseSql, search = [], filters = {}, orderBy, readCols = '*' }) {
   const r = Router();
 
   // LIST with multi-criteria search + filters
@@ -37,7 +38,7 @@ export function crudRouter({ table, pk, baseSql, search = [], filters = {}, orde
 
   // READ one
   r.get('/:id', wrap(async (req, res) => {
-    const [rows] = await pool.query(`SELECT * FROM ${table} WHERE ${pk} = ?`, [req.params.id]);
+    const [rows] = await pool.query(`SELECT ${readCols} FROM ${table} WHERE ${pk} = ?`, [req.params.id]);
     if (!rows.length) throw new AppError(404, 'Record not found');
     res.json(rows[0]);
   }));
@@ -115,9 +116,12 @@ export const batches = crudRouter({
   orderBy: 't.expiry_date',
 });
 
+// Never expose password_hash: only a has_account flag
 export const customers = crudRouter({
   table: 'customer', pk: 'customer_id',
-  baseSql: `SELECT c.*, COUNT(v.sale_id) AS visits, COALESCE(SUM(v.total_amount), 0) AS total_spent
+  readCols: 'customer_id, name, phone, email, dob, password_hash IS NOT NULL AS has_account',
+  baseSql: `SELECT c.customer_id, c.name, c.phone, c.email, c.dob, c.password_hash IS NOT NULL AS has_account,
+                   COUNT(v.sale_id) AS visits, COALESCE(SUM(v.total_amount), 0) AS total_spent
             FROM customer c LEFT JOIN v_sale_totals v ON v.customer_id = c.customer_id
             GROUP BY c.customer_id`,
   search: ['name', 'phone', 'email'],

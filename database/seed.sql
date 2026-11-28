@@ -81,6 +81,11 @@ INSERT INTO customer (customer_id, name, phone, email, dob) VALUES
 (11, 'Rohit Pai',        '9876500011', 'rohit.pai@gmail.com',      '1993-10-11'),
 (12, 'Leena D''Souza',   '9876500012', 'leena.dsouza@gmail.com',   '1982-05-16');
 
+-- Demo password for online accounts: pass123 (customers 3 and 6 have none, to demo activation)
+UPDATE customer
+SET password_hash = '0d08c5395a53469950d034c46d7523ca:765c6d27a4246c4ad43d92bb54e9d7576f80e05932e9f905d4d2ce0bab6f3471227f1c2fb4d62ddd3b266c5b594109673b539966f2c192990060c357a582a3fc'
+WHERE customer_id NOT IN (3, 6);
+
 INSERT INTO prescription (prescription_id, customer_id, doctor_name, issue_date) VALUES
 (1, 1, 'Dr. Anil Naik',     CURDATE() - INTERVAL 40 DAY),
 (2, 2, 'Dr. Priya Kamat',   CURDATE() - INTERVAL 35 DAY),

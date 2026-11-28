@@ -223,3 +223,10 @@ tfoot td { font-weight: 800; background: var(--teal-50); border-bottom: 0; }
 .tab { border: 1.5px solid var(--border); background: #fff; border-radius: 30px; padding: 8px 16px; font-weight: 600; color: #4a5056; }
 .tab.on { border-color: var(--teal); background: var(--teal); color: #fff; }
 .report-sql { background: #0f2a26; color: #c9f1ea; font-family: ui-monospace, Consolas, monospace; font-size: 12px; padding: 14px; border-radius: 10px; white-space: pre-wrap; margin-top: 14px; }
+
+/* Header user dropdown (store) */
+.dropdown { position: relative; }
+.dropdown-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px; background: #fff; border-radius: 12px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); padding: 6px; z-index: 40; display: flex; flex-direction: column; }
+.top-actions .dropdown-menu button { width: 100%; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-align: left; }
+.top-actions .dropdown-menu button:hover { background: var(--teal-50); color: var(--teal); }
