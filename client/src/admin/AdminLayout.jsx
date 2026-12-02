@@ -19,11 +19,8 @@ export default function AdminLayout() {
     <>
       <header className="topbar">
         <Link to="/admin"><Logo admin /></Link>
-        <div className="divider-v" />
-        <div className="loc"><small>Branch</small><b>Farmagudi, Ponda</b></div>
         <div className="top-actions">
           <span><Icon.user /> Hello, Pharmacist</span>
-          <Link to="/"><Icon.store /> Open Store</Link>
           <button onClick={signOut} title="Log out"><Icon.logout /> Logout</button>
         </div>
       </header>

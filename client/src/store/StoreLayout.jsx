@@ -90,10 +90,9 @@ function AuthModal() {
           <Field label="Confirm password" required error={fe.confirm_password}>{inp('confirm_password', { type: 'password' })}</Field>
         </>}
       </div>
-      <p className="muted" style={{ marginBottom: 0 }}>
-        {mode === 'login' ? 'Demo: 9876500001 or rahul.naik@gmail.com · password pass123'
-          : 'Already shop at our counter? Register with the same phone to activate your online account.'}
-      </p>
+      {mode !== 'login' && <p className="muted" style={{ marginBottom: 0 }}>
+        Already shop at our counter? Register with the same phone to activate your online account.
+      </p>}
     </Modal>
   );
 }
@@ -140,11 +139,9 @@ export default function StoreLayout() {
   const signOut = () => { logout(); nav('/'); };
 
   return (
-    <>
+    <div className="store-shell">
       <header className="topbar">
         <Link to="/"><Logo /></Link>
-        <div className="divider-v" />
-        <div className="loc"><small>Pickup from</small><b>Farmagudi, Ponda <Icon.right style={{ verticalAlign: -3 }} /></b></div>
         <div className="top-actions">
           {isAdmin ? <UserMenu name="Pharmacist" items={[['Admin Panel', () => nav('/admin')], ['Logout', signOut]]} />
             : user ? <UserMenu name={user.name.split(' ')[0]} items={[['My Orders', () => nav('/orders')], ['Logout', signOut]]} />
@@ -159,12 +156,12 @@ export default function StoreLayout() {
           <Link key={c.category} to={`/?cat=${encodeURIComponent(c.category)}#products`} className={activeCat === c.category ? 'active' : ''}>{c.category}</Link>
         ))}
       </nav>
-      <Outlet />
+      <main className="store-main"><Outlet /></main>
       <footer className="footer">
         <span>© {new Date().getFullYear()} PharmaCare · Pharmacy Management System · DBMS Project</span>
         <span>Medicines are dispensed only against valid prescriptions where required.</span>
       </footer>
       {authOpen && <AuthModal />}
-    </>
+    </div>
   );
 }

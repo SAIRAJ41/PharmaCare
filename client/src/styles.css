@@ -216,6 +216,8 @@ tfoot td { font-weight: 800; background: var(--teal-50); border-bottom: 0; }
 .pay-opts input { display: none; }
 .pay-opts label.on { border-color: var(--teal); background: var(--teal-50); color: var(--teal); }
 .order-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.store-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.store-main { flex: 1; }
 .footer { background: #f6f8f9; padding: 26px 6%; color: var(--muted); font-size: 13px; margin-top: 30px; display: flex; justify-content: space-between; }
 .muted { color: var(--muted); }
 .spaced { display: flex; justify-content: space-between; align-items: center; gap: 10px; }

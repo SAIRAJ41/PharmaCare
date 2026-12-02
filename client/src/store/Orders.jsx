@@ -43,7 +43,7 @@ export default function Orders() {
       {orders.map((o) => (
         <div className="order-card" key={o.sale_id}>
           <div className="spaced" style={{ marginBottom: 10 }}>
-            <div><b>Order #{o.sale_id}</b> <span className="muted">· {fmtDate(o.sale_date)} · {o.payment_mode}</span></div>
+            <div><b>Order</b> <span className="muted">· {fmtDate(o.sale_date)} · {o.payment_mode}</span></div>
             <b style={{ fontSize: 16 }}>{inr(o.total_amount)}</b>
           </div>
           <table><tbody>

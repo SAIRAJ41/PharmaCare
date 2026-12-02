@@ -36,7 +36,7 @@ export default function Cart() {
       const r = await api('/store/orders', { method: 'POST', body: {
         prescription_id: rxId || null, payment_mode: pay,
         items: cart.map((i) => ({ medicine_id: i.medicine_id, quantity: i.qty })) } });
-      setCart([]); toast(`Order #${r.sale_id} placed: ${inr(r.total_amount)}`); nav('/orders');
+      setCart([]); toast(`Order placed: ${inr(r.total_amount)}`); nav('/orders');
     } catch (x) { expired(x); } finally { setBusy(false); }
   };
 
